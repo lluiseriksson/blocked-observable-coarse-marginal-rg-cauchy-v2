@@ -74,7 +74,7 @@ In accordance with the Version~2 scientific integrity standard of \textsc{AIRR.S
 
 \subsection{Forensic Audit Table of Version~1 Defects and Companion Separation}
 
-A systematic audit of Version~1 uncovers five concrete mathematical and quantitative defects that were either unaddressed or internally inconsistent in Version~1. Table~\ref{tab:v1-audit} summarizes every defect alongside its formal refutation or exact finite-lattice replacement in Version~2.
+A systematic audit of Version~1 uncovers the overarching unproved continuum overclaim together with five concrete technical defects that were either unaddressed or internally inconsistent in Version~1. Table~\ref{tab:v1-audit} summarizes all six items alongside their formal refutation or exact finite-lattice replacement in Version~2.
 
 \begin{table}[htbp]
 \centering
@@ -122,7 +122,7 @@ Let $Q : \{0,\dots,n-1\} \to \{0,\dots,m-1\}$. For all $w, u, v, F : \NN \to \QQ
 \begin{enumerate}
   \item \emph{Exact RG identity} (\lean{expect\_push}): $\EE_{m,\, Q_* w}[F] = \EE_{n,\, w}[F \circ Q]$.
   \item \emph{Mass and nonnegativity} (\lean{push\_mass}, \lean{push\_nonneg}): $\sum_{y<m} (Q_* w)(y) = \sum_{x<n} w(x)$, and $w \ge 0$ on $\{0,\dots,n-1\}$ implies $Q_* w \ge 0$.
-  \item \emph{Functoriality} (\lean{push\_comp}): if $Q_2 : \{0,\dots,n-1\} \to \{0,\dots,m-1\}$, then $(Q_1 \circ Q_2)_* w = (Q_1)_* ((Q_2)_* w)$.
+  \item \emph{Functoriality} (\lean{push\_comp}): for any map $Q_1 : \NN \to \NN$ and any $Q_2 : \{0,\dots,n-1\} \to \{0,\dots,m-1\}$, $(Q_1 \circ Q_2)_* w = (Q_1)_* ((Q_2)_* w)$.
   \item \emph{$\ell^1$ data-processing contraction} (\lean{push\_l1\_contraction}, classical; cf.~\cite{Eriksson1FKX}): $\|Q_* u - Q_* v\|_1 \le \|u - v\|_1$.
 \end{enumerate}
 \end{theorem}
@@ -157,7 +157,7 @@ Since $\sum_{x<n}(u(x)-v(x))=0$, subtracting $c$ leaves $\EE_u[f]-\EE_v[f] = \su
 \end{proof}
 
 \begin{definition}[Finite Multi-Scale Renormalization Tower]
-A \emph{finite RG tower} $T = (\mathrm{size}, \mu, \mathrm{blk})$ consists of cardinalities $\mathrm{size}(k)\in\NN$, unit-mass weights $\mu_k$ on $\{0,\dots,\mathrm{size}(k)-1\}$, and blocking maps $\mathrm{blk}_k : \{0,\dots,\mathrm{size}(k+1)-1\} \to \{0,\dots,\mathrm{size}(k)-1\}$. For a fixed physical scale $j\in\NN$ and depth $d\in\NN$, define the iterated blocking map $\mathrm{down}_{j,d}$ recursively by $\mathrm{down}_{j,0}(x) = x$ and $\mathrm{down}_{j,d+1}(x) = \mathrm{down}_{j,d}(\mathrm{blk}_{j+d}(x))$, the \emph{coarse marginal} $\nu_{j,d} := (\mathrm{down}_{j,d})_* \mu_{j+d}$, and the \emph{one-step matching discrepancy}
+A \emph{finite RG tower} $T = (\mathrm{size}, \mu, \mathrm{blk})$ consists of cardinalities $\mathrm{size}(k)\in\NN$, unit-mass rational weights $\mu_k$ on $\{0,\dots,\mathrm{size}(k)-1\}$ ($\sum_{x<\mathrm{size}(k)} \mu_k(x) = 1$; note that nonnegativity is not required by the pushforward $\ell^1$ identities below), and blocking maps $\mathrm{blk}_k : \{0,\dots,\mathrm{size}(k+1)-1\} \to \{0,\dots,\mathrm{size}(k)-1\}$. For a fixed physical scale $j\in\NN$ and depth $d\in\NN$, define the iterated blocking map $\mathrm{down}_{j,d}$ recursively by $\mathrm{down}_{j,0}(x) = x$ and $\mathrm{down}_{j,d+1}(x) = \mathrm{down}_{j,d}(\mathrm{blk}_{j+d}(x))$, the \emph{coarse marginal} $\nu_{j,d} := (\mathrm{down}_{j,d})_* \mu_{j+d}$, and the \emph{one-step matching discrepancy}
 \[
 \delta_k := \bigl\|(\mathrm{blk}_k)_* \mu_{k+1} - \mu_k\bigr\|_1.
 \]
@@ -277,10 +277,14 @@ Let $n \ge 1$ and $m \ge 1$, and let $Q$ be flat-preserving on $\{0,\dots,m-1\}$
 \begin{enumerate}
   \item (\lean{flat\_preserving\_lip\_ge\_one}) If $\mathrm{supDist}_m(Q u, Q v) \le K\,\mathrm{supDist}_n(u,v)$ for all $u,v$, then $K \ge 1$. In particular, Version~1 Assumption~3.6 with $K = 1/4$ is algebraically false for every normalized blocking map in any unscaled metric.
   \item (\lean{scaled\_metric\_lip\_floor}) Under rescaled metrics $\lambda_f\,\mathrm{supDist}_n$ and $\lambda_c\,\mathrm{supDist}_m$ ($\lambda_f > 0$), $\lambda_c\,\mathrm{supDist}_m(Qu,Qv) \le K(\lambda_f\,\mathrm{supDist}_n(u,v))$ implies $K \ge \lambda_c/\lambda_f$. Thus an apparent contraction factor $1/4$ arises solely from a units convention ($\lambda_c/\lambda_f = 1/4$), not from dynamical damping.
-  \item (\lean{iterated\_blocking\_flat\_floor}) If $Q(\mathrm{flat}(c)) = \mathrm{flat}(c)$ for all $c$, then for every depth $k\in\NN$, observable $F$, and $a,b\in\QQ$, $|F(Q^k(\mathrm{flat}(a))) - F(Q^k(\mathrm{flat}(b)))| = |F(\mathrm{flat}(a)) - F(\mathrm{flat}(b))|$, so $\Lip_\infty(F\circ Q^k) \ge \Lip_{\mathrm{flat}}(F)$ with zero depth decay.
-  \item (\lean{pair\_average\_sup\_lip\_exact}, \lean{abelian\_path\_product\_sup\_lip\_exact}) Pair averaging $(u_{2j}+u_{2j+1})/2$ has exact $\sup$-Lipschitz constant $1$, whereas the Abelian 2-link path product $u_{2j}+u_{2j+1}$ (the Abelian prototype of gauge link blocking before projection) maps $\mathrm{flat}(c)\mapsto\mathrm{flat}(2c)$ and has exact $\sup$-Lipschitz constant $2$ (strict expansion!).
+  \item (\lean{iterated\_blocking\_flat\_floor}) If $Q(\mathrm{flat}(c)) = \mathrm{flat}(c)$ for all $c\in\QQ$, then for every depth $k\in\NN$, observable $F$, constant $L\in\QQ$, and $a,b\in\QQ$, whenever $|F(Q^k(u)) - F(Q^k(v))| \le L\,\mathrm{supDist}_n(u,v)$ for all $u,v$, one necessarily has $|F(\mathrm{flat}(a)) - F(\mathrm{flat}(b))| \le L\,|a - b|$ (zero depth decay on flat configurations).
+  \item (\lean{pair\_average\_sup\_lip\_exact}) Pair averaging $(u_{2j}+u_{2j+1})/2$ is flat-preserving and has exact $\sup$-Lipschitz constant $1$.
 \end{enumerate}
 \end{theorem}
+
+\begin{remark}[Strict Expansion of Abelian 2-Link Path Products]
+(\lean{abelian\_path\_product\_sup\_lip\_exact}) In contrast to flat-preserving averaging, the Abelian 2-link path product $Q_{\mathrm{path}}(u)_j := u_{2j}+u_{2j+1}$ (the Abelian prototype of gauge link blocking prior to group projection) maps $\mathrm{flat}(c)\mapsto\mathrm{flat}(2c)$ and therefore is not flat-preserving; it satisfies $\mathrm{supDist}_m(Q_{\mathrm{path}}(u), Q_{\mathrm{path}}(v)) \le 2\,\mathrm{supDist}_{2m}(u,v)$ with exact attainment on $\mathrm{flat}(1), \mathrm{flat}(0)$ (strict expansion by factor $2$).
+\end{remark}
 
 \subsection{Nonlinear Total-Influence Conservation and Nonlinear Violations}
 
@@ -292,7 +296,7 @@ Let $q : (\NN\to\QQ)\to\QQ$ be an arbitrary (possibly nonlinear) functional sati
 \begin{enumerate}
   \item (\lean{total\_influence\_conservation}) $\sum_{i=0}^{n-1} I_i \ge 1$.
   \item (\lean{sum\_sq\_influence\_floor}) $n \sum_{i=0}^{n-1} I_i^2 \ge 1$.
-  \item (\lean{uniform\_average\_attains\_influence\_floors}) Uniform block averaging ($I_i = 1/n$, $n\ge 1$) attains exact equality in both inequalities: $\sum_{i<n} I_i = 1$ and $n\sum_{i<n} I_i^2 = 1$.
+  \item (\lean{uniform\_average\_attains\_influence\_floors}) The uniform influence profile $I_i = 1/n$ ($n\ge 1$, realized by uniform block averaging) attains exact equality in both inequalities: $\sum_{i<n} I_i = 1$ and $n\sum_{i<n} I_i^2 = 1$.
 \end{enumerate}
 \end{theorem}
 
@@ -364,7 +368,7 @@ To maintain complete proof independence from Oresme's dyadic grouping $H(2^m) \g
 
 \begin{theorem}[Harmonic-Free \textnormal{(F-SQRT)} Obstruction and Coupled Multi-Scale Criterion]
 \label{thm:fsqrt}
-Define block boundaries $B_0 := 0$, $B_{n+1} := B_n + 4^{n+1} = \frac{4^{n+1}-4}{3}$, and let $\sigma_i := 4^{-j}$ on block $j \ge 1$ ($B_{j-1} \le i < B_j$).
+Define block boundaries recursively by $B_0 := 0$ and $B_{n+1} := B_n + 4^{n+1}$ (so that $B_n = \frac{4^{n+1}-4}{3}$ and $B_{n+1} = \frac{4^{n+2}-4}{3}$ for all $n\in\NN$), and let $\sigma_i := 4^{-j}$ on block $j \ge 1$ ($B_{j-1} \le i < B_j$).
 \begin{enumerate}
   \item (\lean{fsqrt\_seq\_pos\_antitone}) The sequence $\{\sigma_i\}$ is strictly positive and nonincreasing.
   \item (\lean{fsqrt\_block\_sequence\_sums}) For every $n \in \NN$,
@@ -372,7 +376,7 @@ Define block boundaries $B_0 := 0$, $B_{n+1} := B_n + 4^{n+1} = \frac{4^{n+1}-4}
   \sum_{i=0}^{B_n - 1} \sigma_i = n, \qquad \sum_{i=0}^{B_n - 1} \sigma_i^2 = \frac{1 - 4^{-n}}{3} < \frac{1}{3}.
   \]
   Setting $\tau_i := \sigma_i^2$ yields $\sum \tau_i < 1/3$ while $\sum \sqrt{\tau_i} = \infty$, proving $\ell^2 \nsubseteq \ell^1$ without harmonic series.
-  \item (\lean{cauchy\_schwarz\_l1\_l2\_ceiling}) For any nonnegative sequences with $\sigma_i^2 \le \tau_i$, $(\sum_{i<N}\sigma_i)^2 \le N \sum_{i<N} \tau_i$.
+  \item (\lean{cauchy\_schwarz\_l1\_l2\_ceiling}) For any rational sequences satisfying $\sigma_i^2 \le \tau_i$ for all $i < N$, $(\sum_{i<N}\sigma_i)^2 \le N \sum_{i<N} \tau_i$.
   \item (\lean{coupled\_multiscale\_cauchy\_criterion}) If $|a_{k+1} - a_k| \le C_1 q^k + C_2 \sigma_k$ ($C_1, C_2 \ge 0$, $0 \le q < 1$), then for all $m, r \in \NN$,
   \[
   |a_{m+r} - a_m| \le \frac{C_1}{1-q}\, q^m + C_2 \sum_{t=0}^{r-1} \sigma_{m+t}.
@@ -405,7 +409,7 @@ Define the signed step sequence $\Delta_t := (-1)^j / (2 \cdot 4^j)$ for $B_{j-1
 \end{enumerate}
 \end{theorem}
 
-Combining Theorems~\ref{thm:coherent-mean} and~\ref{thm:zigzag} proves that for any family of coherent measures whose per-site mean follows $m_t$, the blocked observable expectation $\EE[\bar{X}_N] = m_t$ oscillates with amplitude $1/2$ forever despite arbitrarily large block size $N$ and uniformly $\ell^2$-summable steps (Figure~\ref{fig:fig2}).
+Combining Theorems~\ref{thm:coherent-mean} and~\ref{thm:zigzag} proves that for any family of coherent measures whose per-site mean follows $m_t$, the blocked observable expectation $\EE[\bar{X}_N] = m_t$ oscillates with peak-to-peak jump $1/2$ forever despite arbitrarily large block size $N$ and uniformly $\ell^2$-summable steps (Figure~\ref{fig:fig2}).
 
 \begin{figure}[htbp]
 \centering
@@ -446,7 +450,7 @@ At $\theta_0 = 11/10$ ($p = 10$) and $A_0 = 1$:
 \section{Formal Verification Architecture and Exact 1:1 Audit Ledger}
 \label{sec:verification}
 
-Every mathematical claim in Sections~\ref{sec:tower}--\ref{sec:summability} is independently verified by two orthogonal zero-float toolchains hosted in the public MIT repository \url{https://github.com/lluiseriksson/blocked-observable-coarse-marginal-rg-cauchy-v2} (release tag \texttt{v1.0.0}):
+Every mathematical claim in Sections~\ref{sec:tower}--\ref{sec:summability} is independently verified by two orthogonal zero-float toolchains hosted in the public MIT repository \url{https://github.com/lluiseriksson/blocked-observable-coarse-marginal-rg-cauchy-v2} (release tag \texttt{v1.0.1}):
 \begin{enumerate}
   \item \textbf{Standalone Zero-Mathlib Lean~4.36.0 Formalization:} Six modular files under \texttt{lean/} compiled with \texttt{-DwarningAsError=true} and zero external dependencies (\texttt{packages = []}). Running \texttt{lake env lean lean/AuditAxioms.lean} audits all \textbf{63} headline declarations and confirms strictly standard axioms \texttt{[propext, Classical.choice, Quot.sound]} with zero \texttt{sorryAx}, zero \texttt{Lean.ofReduceBool}, and zero \texttt{Lean.trustCompiler}.
   \item \textbf{AST-Audited Zero-Float Python/SymPy and \texttt{pytest} Suite:} \texttt{src/verify\_zero\_float.py} and \texttt{tests/test\_blocked\_rg\_cauchy.py} first execute an AST audit verifying zero \texttt{float}/\texttt{complex} literals, zero float casts, and zero numerical-library imports (\texttt{math}, \texttt{numpy}, \texttt{scipy}), then mirror all five pillars using exact \texttt{fractions.Fraction} and \texttt{sympy.Rational} arithmetic, emitting deterministic \texttt{data/verification\_summary.json} and passing \texttt{pytest -v -W error} (6/6 tests).

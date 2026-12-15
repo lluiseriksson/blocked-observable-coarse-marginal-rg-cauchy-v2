@@ -3,7 +3,7 @@
 **Author:** Lluis Eriksson (Independent Researcher, Östersund, Sweden — `editor@airr.science`)  
 **Record:** `ARR-2026-70T922KQ6294MT24` (Version 2, December 15, 2026)  
 **Canonical URL:** https://airr.science/papers/ARR-2026-70T922KQ6294MT24/  
-**Repository:** https://github.com/lluiseriksson/blocked-observable-coarse-marginal-rg-cauchy-v2 (`v1.0.0`)
+**Repository:** https://github.com/lluiseriksson/blocked-observable-coarse-marginal-rg-cauchy-v2 (`v1.0.1`)
 
 ## Summary
 

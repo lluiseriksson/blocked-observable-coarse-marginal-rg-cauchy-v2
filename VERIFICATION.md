@@ -1,6 +1,6 @@
 # Verification Report — ARR-2026-70T922KQ6294MT24 (Version 2)
 
-- **Canonical PDF SHA-256:** `b1f01abab926f2374860127a305967dbd015ef154b82157be09858890c25e718`
+- **Canonical PDF SHA-256:** `9de9d1cf1961677762e96c693b499f3b14efc54d75d9e838841253ed0d8143d9`
 - **Lean Toolchain:** `leanprover/lean4:v4.36.0` (standalone zero-Mathlib, `packages = []`, `-DwarningAsError=true`)
 - **Audited Headline Declarations:** `63` across 5 modules:
   - `RangeSumAlgebra` (11)

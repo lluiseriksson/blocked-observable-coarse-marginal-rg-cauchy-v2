@@ -33,7 +33,7 @@ def make_fig1() -> None:
     ax1.plot(s, 2.0 * (1.0 - s), color="#c0392b", lw=2.0, ls="--",
              label=r"v1 Lemma 7.3: $2\|f\|_\infty(1-s)$")
     ax1.plot(s, 1.0 * (1.0 - s), color="#1f618d", lw=2.2,
-             label=r"v2 Sharp bound (Thm 3.2): $(\mathrm{hi}-\mathrm{lo})(1-s)$")
+             label=r"v2 Sharp bound (Thm 3.1(2)): $(\mathrm{hi}-\mathrm{lo})(1-s)$")
     ax1.fill_between(s, 1.0 * (1.0 - s), 2.0 * (1.0 - s), color="#e74c3c", alpha=0.10,
                      label="Factor-2 slack removed")
     # 4-state witness at s = 7/10
@@ -83,8 +83,8 @@ def make_fig2() -> None:
     fsqrt_l2 = [(1.0 - 0.25 ** n) / 3.0 for n in ns]
 
     ax1.plot(ns, H_tri, "o-", color="#c0392b", lw=2.0, label=r"$H_{3^n} = \sum_{k<3^n} \frac{1}{k+1}$")
-    ax1.plot(ns, lb_tri, "s--", color="#e67e22", lw=1.8, label=r"Triadic bound $1 + \frac{2}{3}n$ (Thm 5.2)")
-    ax1.plot(ns, fsqrt_l1, "^-", color="#8e44ad", lw=1.9, label=r"(F-SQRT) $\sum \sigma_i = n$ (Thm 5.4)")
+    ax1.plot(ns, lb_tri, "s--", color="#e67e22", lw=1.8, label=r"Triadic bound $1 + \frac{2}{3}n$ (Thm 5.1(2))")
+    ax1.plot(ns, fsqrt_l1, "^-", color="#8e44ad", lw=1.9, label=r"(F-SQRT) $\sum \sigma_i = n$ (Thm 5.2(2))")
     ax1.plot(ns, rescued, "d-", color="#1f618d", lw=1.9, label=r"Rescued $\sum 4^{-k}/(k+1) < \frac{4}{3}$")
     ax1.plot(ns, fsqrt_l2, "v:", color="#196f3d", lw=1.9, label=r"(F-SQRT) $\sum \sigma_i^2 = \frac{1-4^{-n}}{3} < \frac{1}{3}$")
     ax1.set_title(r"(a) (F-SUM) Triadic Divergence & (F-SQRT) $\ell^2 \nsubseteq \ell^1$")
@@ -147,7 +147,7 @@ def make_fig3() -> None:
     theta = np.linspace(1.08, 1.50, 300)
     mult = 2.0 ** (1.0 / (theta - 1.0))
     ax2.semilogy(theta, mult, color="#1f618d", lw=2.2,
-                 label=r"Halving multiplier $2^{1/(\theta_0 - 1)}$ (Thm 5.8)")
+                 label=r"Halving multiplier $2^{1/(\theta_0 - 1)}$ (Thm 5.5(2))")
     ax2.scatter([1.1], [1024.0], color="#c0392b", s=55, zorder=6)
     ax2.annotate(r"$\theta_0 = 1.1 \Rightarrow 2^{10} = 1024\times$" "\nin exponent of $e$",
                  xy=(1.1, 1024.0), xytext=(1.19, 1300.0),

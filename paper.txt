@@ -93,7 +93,7 @@ Forensic Audit Table of Version 1 Defects and Companion Separation . . . . . . .
 4.3 4D Volume-Factor Blow-Up Obstructions (Audit of v1 Lemma 7.5) . . . . . . . . . .
 
 6
-6
+7
 7
 8
 
@@ -106,8 +106,8 @@ Forensic Audit Table of Version 1 Defects and Companion Separation . . . . . . .
 9
 9
 9
-9
 10
+11
 
 6 Formal Verification Architecture and Exact 1:1 Audit Ledger
 
@@ -115,7 +115,7 @@ Forensic Audit Table of Version 1 Defects and Companion Separation . . . . . . .
 
 7 Discussion and Open Mathematical Problems
 
-12
+13
 
 Introduction, Scope Retraction, and Forensic Audit of Version 1
 
@@ -154,9 +154,10 @@ volume-factor compensation, and exact finite-sum criteria and counterexamples go
 
 Forensic Audit Table of Version 1 Defects and Companion Separation
 
-A systematic audit of Version 1 uncovers five concrete mathematical and quantitative defects that
-were either unaddressed or internally inconsistent in Version 1. Table 1 summarizes every defect
-alongside its formal refutation or exact finite-lattice replacement in Version 2.
+A systematic audit of Version 1 uncovers the overarching unproved continuum overclaim together with
+five concrete technical defects that were either unaddressed or internally inconsistent in Version 1.
+Table 1 summarizes all six items alongside their formal refutation or exact finite-lattice replacement
+in Version 2.
 Table 1: Forensic audit of Version 1 of Record ARR-2026-70T922KQ6294MT24 and its machine-verified
 Version 2 resolution.
 v1 Location
@@ -191,7 +192,7 @@ forces Lip∞ (Q) ≥ 1 (Thm 4.1),
 P
 Lip(Q) ≥ λc /λf (Thm 4.1(2)), and
 Ii ≥ 1
-for any nonlinear map (Thm 4.2).
+for any nonlinear map (Thm 4.3).
 
 Lemma 7.3
 
@@ -210,9 +211,9 @@ when bounding influence of
 F ◦ Qℓ,k in d = 4
 
 Obstruction proved: in d = 4,
-16k 4−k = 4k → ∞ (Thm 4.4(1)); even ℓ2 -root
-4k 4−k = 1 diverges as N (Thm 4.4(2)); sharp
-boundary V q < 1 (Thm 4.4(3)).
+16k 4−k = 4k → ∞ (Thm 4.5(1)); even ℓ2 -root
+4k 4−k = 1 diverges as N (Thm 4.5(2)); sharp
+boundary V q < 1 (Thm 4.5(3)).
 
 Remark 9.1
 
@@ -265,26 +266,34 @@ Exact Finite Pushforward Calculus and Multi-Scale RG Towers
 
 Let N index finite configuration spaces {0, . . . , n − 1} with rational weights w : N → Q. For any f :
 P
-P
-N → Q, write rsum(n, f ) := n−1
-f (i), |x| := qabs(x), En,w [f ] := n−1
-x=0 w(x)f (x), and ∥u − v∥1 :=
-i=0
 Pn−1
-x=0 |u(x) − v(x)|. Module 1 (RangeSumAlgebra.lean) establishes the foundational finite-sum algebra
+N → Q, write rsum(n, f ) := n−1
+x=0 w(x)f (x), and ∥u − v∥1 :=
+i=0 f (i), |x| := qabs(x), En,w [f ] :=
+Pn−1
+−
+v(x)|.
+Module
+1
+(
+RangeSumAlgebra.lean
+)
+establishes
+the
+foundational
+finite-sum algebra
+|u(x)
+x=0
 over core Lean 4 Rat: triangle inequality (rsum_abs_le), index splitting (rsum_split), exact telescoping
-(rsum_telescope, abs_sub_le_rsum_steps), finite Fubini exchange (rsum_swap), Kronecker evaluation (rsum_ite_
 3
 
-eq), decidable partitioning (rsum_partition), exact geometric identity (1 − q)
-
+(rsum_telescope, abs_sub_le_rsum_steps), finite Fubini exchange (rsum_swap), Kronecker evaluation (rsum_ite_
 Pr−1 t
 r
+eq), decidable partitioning (rsum_partition), exact geometric identity (1 − q)
 t=0 q = 1 − q (rsum_
-
 geom_identity), finite Lagrange identity (lagrange_sum_sq), and finite Cauchy–Schwarz (cauchy_schwarz_rsum,
 sq_rsum_le_nat_mul_rsum_sq).
-
 Definition 2.1 (Finite Pushforward / Coarse Marginal). Given a deterministic blocking map
 Q : N → N with Q(x) < m for all x < n and a fine weight function w : N → Q, the pushforward
 (coarse marginal) Q∗ w : N → Q is defined by
@@ -311,8 +320,8 @@ x<n w(x), and w ≥ 0 on
 
 P
 
-3. Functoriality (push_comp): if Q2 : {0, . . . , n − 1} → {0, . . . , m − 1}, then (Q1 ◦ Q2 )∗ w =
-(Q1 )∗ ((Q2 )∗ w).
+3. Functoriality (push_comp): for any map Q1 : N → N and any Q2 : {0, . . . , n−1} → {0, . . . , m−1},
+(Q1 ◦ Q2 )∗ w = (Q1 )∗ ((Q2 )∗ w).
 4. ℓ1 data-processing contraction (push_l1_contraction, classical; cf. [6]): ∥Q∗ u − Q∗ v∥1 ≤ ∥u − v∥1 .
 Proof. Items (1)–(3) follow directly from finite Fubini sum exchange (rsum_swap) and Kronecker
 evaluation (rsum_ite_eq). For (4), applying rsum_abs_le fiberwise gives
@@ -367,15 +376,17 @@ P
 P
 
 Definition 2.4 (Finite Multi-Scale Renormalization Tower). A finite RG tower T = (size, µ, blk)
-consists of cardinalities size(k) ∈ N, unit-mass weights µk on {0, . . . , size(k) − 1}, and blocking
-maps blkk : {0, . . . , size(k + 1) − 1} → {0, . . . , size(k) − 1}. For a fixed physical scale j ∈ N
-and depth d ∈ N, define the iterated blocking map downj,d recursively by downj,0 (x) = x and
+consists of cardinalities size(k) ∈ N, unit-mass rational weights µk on {0, . . . , size(k) − 1}
+P
+( x<size(k) µk (x) = 1; note that nonnegativity is not required by the pushforward ℓ1 identities below),
+and blocking maps blkk : {0, . . . , size(k + 1) − 1} → {0, . . . , size(k) − 1}. For a fixed physical scale
+4
+
+j ∈ N and depth d ∈ N, define the iterated blocking map downj,d recursively by downj,0 (x) = x and
 downj,d+1 (x) = downj,d (blkj+d (x)), the coarse marginal νj,d := (downj,d )∗ µj+d , and the one-step
 matching discrepancy
 δk := (blkk )∗ µk+1 − µk 1 .
-4
-
-Theorem 2.5 (Coarse-Marginal Tower Telescoping and Coupled Tail Bound). For any finite RG
+Theorem 2.5 (Coarse-Marginal Tower Telescoping and Coupled Tail Bound). For any finite RG
 tower T and any j, d, r ∈ N:
 1. One-step coarse contraction (RGTower.coarseMarginal_step_le): ∥νj,d+1 − νj,d ∥1 ≤ δj+d .
 2. Multi-scale ℓ1 telescoping (RGTower.coarseMarginal_telescope_l1):
@@ -389,10 +400,9 @@ X
 t=0
 
 3. Blocked-observable RG–Cauchy bound (RGTower.blocked_observable_cauchy): For every coarse observable F satisfying lo ≤ F (y) ≤ hi on {0, . . . , size(j) − 1},
-Eµj+d+r [F ◦ downj,d+r ] − Eµj+d [F ◦ downj,d ] ≤
-
 X
 hi − lo r−1
+Eµj+d+r [F ◦ downj,d+r ] − Eµj+d [F ◦ downj,d ] ≤
 δj+d+t .
 2 t=0
 
@@ -404,9 +414,9 @@ X
 X
 4
 −m
+σm+t .
 δm+t ≤ A 4
 +
-σm+t .
 3
 t=0
 t=0
@@ -450,31 +460,17 @@ x<n, x∈S
 En,w [f ] − En,w|S [f ] ≤ (hi − lo)(1 − s).
 For one-signed observables f ∈ [0, ∥f ∥∞ ], this removes an exact factor of 2 relative to Version 1
 Lemma 7.3’s 2∥f ∥∞ (1 − s).
-3. Exact ℓ1 distance (l1_uncond_cond_eq): ∥w − w|S ∥1 = 2(1 − s).
-
 5
 
-Proof. Splitting Ew [f ] = x∈S w(x)f (x) + x∈S
+3. Exact ℓ1 distance (l1_uncond_cond_eq): ∥w − w|S ∥1 = 2(1 − s).
+Proof. Splitting Ew [f ] = x∈S w(x)f (x) + x∈S
 / w(x)f (x) = s Ew|S [f ] +
 x∈S
 / w(x)f (x) and rewritP
-w(x)
 ing 1 − s =
-gives
-(1).
-Since
-w|
-is
-a
-probability
-weight,
-lo
-≤ Ew|S [f ] ≤ hi, so
-S
 x∈S
-/
-c
-|f (x) − Ew|S [f ]| ≤ hi − lo on S , yielding (2). For (3), w|S (x) ≥ w(x) on S (since s ≤ 1) and
+/ w(x) gives (1). Since w|S is a probability weight, lo ≤ Ew|S [f ] ≤ hi, so
+|f (x) − Ew|S [f ]| ≤ hi − lo on S c , yielding (2). For (3), w|S (x) ≥ w(x) on S (since s ≤ 1) and
 P
 P
 w|S (x) = 0 on S c , so x∈S (w|S (x) − w(x)) + x∈S
@@ -538,13 +534,6 @@ blocking Lipschitz constant 1/4—together with Lemma 7.4 (Lip(Qℓ,k ) ≤ 4−
 (which silently dropped a “volume factor”). We now prove that both mechanisms face exact algebraic
 obstructions.
 
-4.1
-
-Flat-Preservation Floor and Metric-Rescaling Artifact
-
-Let supDistn (u, v) := maxi<n |u(i) − v(i)| and let flat(c) denote the constant configuration i 7→ c.
-Call Q : (N → Q) → (N → Q) flat-preserving on {0, . . . , m − 1} if Q(flat(c))(y) = c for all c ∈ Q and
-y < m.
 6
 
 (a) Conditioning Truncation Error (f ∈ [0, 1])
@@ -553,7 +542,7 @@ y < m.
 105
 
 v1 Lemma 7.3: 2‖f‖∞(1 − s)
-v2 Sharp bound (Thm 3.2): (hi − lo)(1 − s)
+v2 Sharp bound (Thm 3.1(2)): (hi − lo)(1 − s)
 
 1.75
 
@@ -632,6 +621,14 @@ Figure 1: (a) Sharp oscillation conditioning bound (hi − lo)(1 − s) (Theorem
 Lemma 7.3’s 2∥f ∥∞ (1 − s) for [0, 1]-valued observables, with the verified 4-state witness at s = 7/10.
 (b) 4D Lemma 7.5 volume-factor competition (L = 2, d = 4): full volume blow-up 16k 4−k = 4k , ℓ2 root exact cancellation 4k 4−k = 1, subcritical V = 4, q = 1/8 (2−k ), and local support V = 1, q = 1/4
 (4−k ).
+
+4.1
+
+Flat-Preservation Floor and Metric-Rescaling Artifact
+
+Let supDistn (u, v) := maxi<n |u(i) − v(i)| and let flat(c) denote the constant configuration i 7→ c.
+Call Q : (N → Q) → (N → Q) flat-preserving on {0, . . . , m − 1} if Q(flat(c))(y) = c for all c ∈ Q and
+y < m.
 Theorem 4.1 (Flat-Preservation Floor and Metric-Rescaling Artifact). Let n ≥ 1 and m ≥ 1, and
 let Q be flat-preserving on {0, . . . , m − 1}.
 1. (flat_preserving_lip_ge_one) If supDistm (Qu, Qv) ≤ K supDistn (u, v) for all u, v, then K ≥ 1. In
@@ -640,12 +637,15 @@ blocking map in any unscaled metric.
 2. (scaled_metric_lip_floor) Under rescaled metrics λf supDistn and λc supDistm (λf > 0),
 λc supDistm (Qu, Qv) ≤ K(λf supDistn (u, v)) implies K ≥ λc /λf . Thus an apparent contraction factor 1/4 arises solely from a units convention (λc /λf = 1/4), not from dynamical
 damping.
-3. (iterated_blocking_flat_floor) If Q(flat(c)) = flat(c) for all c, then for every depth k ∈ N, observable F , and a, b ∈ Q, |F (Qk (flat(a))) − F (Qk (flat(b)))| = |F (flat(a)) − F (flat(b))|, so
-Lip∞ (F ◦ Qk ) ≥ Lipflat (F ) with zero depth decay.
-4. (pair_average_sup_lip_exact, abelian_path_product_sup_lip_exact) Pair averaging (u2j + u2j+1 )/2 has
-exact sup-Lipschitz constant 1, whereas the Abelian 2-link path product u2j + u2j+1 (the Abelian
-prototype of gauge link blocking before projection) maps flat(c) 7→ flat(2c) and has exact
-sup-Lipschitz constant 2 (strict expansion!).
+3. (iterated_blocking_flat_floor) If Q(flat(c)) = flat(c) for all c ∈ Q, then for every depth k ∈ N, observable F , constant L ∈ Q, and a, b ∈ Q, whenever |F (Qk (u)) − F (Qk (v))| ≤ L supDistn (u, v)
+for all u, v, one necessarily has |F (flat(a)) − F (flat(b))| ≤ L |a − b| (zero depth decay on flat
+configurations).
+4. (pair_average_sup_lip_exact) Pair averaging (u2j + u2j+1 )/2 is flat-preserving and has exact supLipschitz constant 1.
+Remark 4.2 (Strict Expansion of Abelian 2-Link Path Products). (abelian_path_product_sup_lip_exact)
+In contrast to flat-preserving averaging, the Abelian 2-link path product Qpath (u)j := u2j + u2j+1
+(the Abelian prototype of gauge link blocking prior to group projection) maps flat(c) 7→ flat(2c) and
+therefore is not flat-preserving; it satisfies supDistm (Qpath (u), Qpath (v)) ≤ 2 supDist2m (u, v) with
+exact attainment on flat(1), flat(0) (strict expansion by factor 2).
 
 4.2
 
@@ -653,31 +653,32 @@ Nonlinear Total-Influence Conservation and Nonlinear Violations
 
 While companion work [11] analyzed ℓ2 floors for linear stencils wi ui , gauge blocking maps (such
 as SU(Nc ) polar projection πG or median/max filters) are inherently nonlinear. We establish a sharp
-conservation law holding for arbitrary nonlinear block maps via hybrid coordinate-by-coordinate
-telescoping.
 P
 
-Theorem 4.2 (Nonlinear Total-Influence Conservation Law). Let q : (N → Q) → Q be an arbitrary
+7
+
+conservation law holding for arbitrary nonlinear block maps via hybrid coordinate-by-coordinate
+telescoping.
+Theorem 4.3 (Nonlinear Total-Influence Conservation Law). Let q : (N → Q) → Q be an arbitrary
 (possibly nonlinear) functional satisfying q(0) = 0 and q(1<n ) = 1 (for instance, any flat-preserving
 block map depending on n sites). Suppose q has coordinate Lipschitz constants I0 , . . . , In−1 : whenever
 u, v agree outside coordinate i < n, |q(u) − q(v)| ≤ Ii |u(i) − v(i)|. Then:
 1. (total_influence_conservation)
+2. (sum_sq_influence_floor) n
 
 i=0 Ii ≥ 1.
 
 Pn−1
 
-P
-2
-2. (sum_sq_influence_floor) n n−1
+Pn−1 2
 i=0 Ii ≥ 1.
 
-7
-
-3. (uniform_average_attains_influence_floors) Uniform block averaging (Ii = 1/n, n ≥ 1) attains exact
+3. (uniform_average_attains_influence_floors) The uniform influence profile Ii = 1/n (n ≥ 1, realized
 P
+by uniform block averaging) attains exact equality in both inequalities:
+i<n Ii = 1 and
 P
-equality in both inequalities: i<n Ii = 1 and n i<n Ii2 = 1.
+n i<n Ii2 = 1.
 Proof. Define hybrid configurations hk (i) := 1{i<k} for 0 ≤ k ≤ n. Since ht+1 and ht differ solely at
 coordinate t with |ht+1 (t) − ht (t)| = 1, telescoping gives
 1 = |q(hn ) − q(h0 )| ≤
@@ -705,7 +706,7 @@ It )2 ≤ n
 P 2
 It .
 
-Proposition 4.3 (Nonlinear Obstructions to Damping and Lipschitz Control).
+Proposition 4.4 (Nonlinear Obstructions to Damping and Lipschitz Control).
 1. (max_block_
 obstruction) Coordinate-max blocking qmax (u) := maxi<n ui is flat-preserving (n ≥ 1), yet
 flipping any single site i < n from 0 to 1 shifts qmax by 1: every coordinate has Ii ≥ 1 and
@@ -724,7 +725,7 @@ volume factor in Eq. (2) without proof. On a d = 4 dyadic lattice (L = 2), a sin
 physical scale ℓ√
 contains Ldk = 16k fine lattice sites at depth k, while an ℓ2 link-count sum over 16k
 links grows by 16k = 4k .
-Theorem 4.4 (4D Volume-Factor Blow-Up, ℓ2 -Root Cancellation, and Threshold).
+Theorem 4.5 (4D Volume-Factor Blow-Up, ℓ2 -Root Cancellation, and Threshold).
 volume blow-up (volume_factor_4d_blowup): For every depth k ∈ N,
 
 1. Full 4D
@@ -760,18 +761,18 @@ V k qk ≤
 
 k=0
 
+8
+
 1
 .
 1−Vq
 
-Theorem 4.4 pinpoints the exact structural gap in Version 1 Lemma 7.5 (see Figure 1(b)): in
+Theorem 4.5 pinpoints the exact structural gap in Version 1 Lemma 7.5 (see Figure 1(b)): in
 d = 4, an assumed per-link contraction 4−k sits right on the divergent boundary V q = 4 · 14 = 1
 against the ℓ2 -root link count 4k , so summability strictly requires either faster per-link damping
 (q < 1/4) or a localized finite-support restriction keeping the effective volume growth V < 4.
 
-8
-
-5
+5
 
 Multi-Scale Summability Criteria, Coherent Zigzag, and Remark 5.3 Erratum
 
@@ -795,9 +796,10 @@ Theorem 5.1 (Triadic (F-SUM) Divergence and 4−k Blocking Rescue).
 1. (triadic_reciprocal_
 P2m−1
 1
-2
 2m
+2
 block_lower) For every m ≥ 1,
+≥
 =
 ,
 so
@@ -805,7 +807,6 @@ the
 Cauchy
 tails
 of 1/(k + 1) never
-≥
 t=0
 m+t+1
 3m
@@ -825,8 +826,8 @@ X
 
 
 4
-4
 4−k
+4
 ≤ 1 − 4−N < .
 k+1
 3
@@ -839,8 +840,10 @@ Harmonic-Free (F-SQRT) Block-Sequence Obstruction and Coupled Criterion
 
 Theorem 5.2 (Harmonic-Free (F-SQRT) Obstruction and Coupled Multi-Scale Criterion). Define
 n+1
-block boundaries B0 := 0, Bn+1 := Bn + 4n+1 = 4 3 −4 , and let σi := 4−j on block j ≥ 1
-(Bj−1 ≤ i < Bj ).
+block boundaries recursively by B0 := 0 and Bn+1 := Bn + 4n+1 (so that Bn = 4 3 −4 and Bn+1 =
+4n+2 −4
+for all n ∈ N), and let σi := 4−j on block j ≥ 1 (Bj−1 ≤ i < Bj ).
+3
 1. (fsqrt_seq_pos_antitone) The sequence {σi } is strictly positive and nonincreasing.
 2. (fsqrt_block_sequence_sums) For every n ∈ N,
 BX
@@ -872,17 +875,10 @@ P√
 
 τi = ∞, proving ℓ2 ⊈ ℓ1 without harmonic series.
 
-3. (cauchy_schwarz_l1_l2_ceiling) For any nonnegative sequences with σi2 ≤ τi , (
+3. (cauchy_schwarz_l1_l2_ceiling) For any rational sequences satisfying σi2 ≤ τi for all i < N ,
 P
-N i<N τi .
-
-2
-i<N σi )
-
 P
-
-≤
-
+( i<N σi )2 ≤ N i<N τi .
 4. (coupled_multiscale_cauchy_criterion) If |ak+1 − ak | ≤ C1 q k + C2 σk (C1 , C2 ≥ 0, 0 ≤ q < 1), then
 for all m, r ∈ N,
 r−1
@@ -894,7 +890,9 @@ q + C2
 1−q
 t=0
 
-5.3
+9
+
+5.3
 
 Coherent Block-Mean Invariance and Coherent Zigzag Refutation of v1
 Remark 9.1
@@ -902,10 +900,7 @@ Remark 9.1
 Version 1 Remark 9.1 asserted that blocking supplies a geometric factor eliminating non-summable
 O(gk2 ) drift. We show that blocking averages out fluctuations only under centering/decoupling: any
 coherent (uniform-mean) drift passes through block averaging completely undamped.
-
-9
-
-Theorem 5.3 (Coherent Mean Invariance and Locked Realization).
+Theorem 5.3 (Coherent Mean Invariance and Locked Realization).
 1. (coherent_block_mean_
 invariance) Let w be any finite weight vector on M configurations and let X0 , . . . , XN −1
 (N ≥ 1) be site observables satisfying EM,w [Xi ] = m for all i < N . Then the block average
@@ -927,17 +922,17 @@ every n, t ∈ N:
 is uniformly summable,
 BX
 n −1
-1 − 4−n
 1
-∆2s =
+1 − 4−n
 < ,
+∆2s =
 12
 12
 s=0
 yet the block-boundary expectations fail to be Cauchy forever: |mBn+1 − mBn | = 12 for all n ∈ N.
 Combining Theorems 5.3 and 5.4 proves that for any family of coherent measures whose per-site
-mean follows mt , the blocked observable expectation E[X̄N ] = mt oscillates with amplitude 1/2
-forever despite arbitrarily large block size N and uniformly ℓ2 -summable steps (Figure 2).
+mean follows mt , the blocked observable expectation E[X̄N ] = mt oscillates with peak-to-peak jump
+1/2 forever despite arbitrarily large block size N and uniformly ℓ2 -summable steps (Figure 2).
 (a) (F-SUM) Triadic Divergence & (F-SQRT) ℓ 2 ⊈ ℓ 1
 
 (b) Coherent Zigzag Refutation of v1 Remark 9.1
@@ -950,13 +945,13 @@ Expectation / cumulative squared energy
 H3n = ∑ k +1 1
 k < 3n
 
-Triadic bound 1 + 23 n (Thm 5.2)
+Triadic bound 1 + 23 n (Thm 5.1(2))
 
 Cumulative partial sum
 
 5
 
-(F-SQRT) ∑σi = n (Thm 5.4)
+(F-SQRT) ∑σi = n (Thm 5.2(2))
 Rescued ∑4−k/(k + 1) < 43
 (F-SQRT) ∑σi2 = 1 −34
 
@@ -1025,7 +1020,9 @@ zigzag sequence refuting Version 1 Remark 9.1: block-averaged means alternate be
 across blocks j = 1, 2, 3 (B1 = 4, B2 = 20, B3 = 84) while cumulative squared energy stays strictly
 below 1/12.
 
-5.4
+10
+
+5.4
 
 Exact Algebraic Resolution of Version 1 Remark 5.3’s Crossover Erratum
 
@@ -1034,10 +1031,7 @@ In Version 1, Remark 5.3 analyzed the polylogarithmic convergence crossover k⋆
 ε)/A0 )1/(θ0 −1) at the representative floor θ0 = 11/10 (p := 1/(θ0 − 1) = 10) and A0 = 1, quoting
 “∼ e210 ” in Section 5.3 and “e1668 ” in the abstract. Both figures were uncalibrated and mutually
 contradictory.
-
-10
-
-Theorem 5.5 (Exact Algebraic Certificate for Version 1 Remark 5.3). At θ0 = 11/10 (p = 10) and
+Theorem 5.5 (Exact Algebraic Certificate for Version 1 Remark 5.3). At θ0 = 11/10 (p = 10) and
 A0 = 1:
 1. (v1_remark_5_3_exponent_refutation) For every safety margin ε ≥ 0 in Q,
 210 = 1024,
@@ -1077,7 +1071,7 @@ Crossover exponent log k ⋆ (ε)
 
 Exponent multiplier 21/(θ0 − 1) (log scale)
 
-Halving multiplier 21/(θ0 − 1) (Thm 5.8)
+Halving multiplier 21/(θ0 − 1) (Thm 5.5(2))
 v1 abstract 1668:
 1 ⇒ (2.1)10 ≈ 1667.99
 ε = 20
@@ -1148,17 +1142,18 @@ Formal Verification Architecture and Exact 1:1 Audit Ledger
 
 Every mathematical claim in Sections 2–5 is independently verified by two orthogonal zero-float
 toolchains hosted in the public MIT repository https://github.com/lluiseriksson/blocked-o
-bservable-coarse-marginal-rg-cauchy-v2 (release tag v1.0.0):
-1. Standalone Zero-Mathlib Lean 4.36.0 Formalization: Six modular files under lean/
+bservable-coarse-marginal-rg-cauchy-v2 (release tag v1.0.1):
+
+11
+
+1. Standalone Zero-Mathlib Lean 4.36.0 Formalization: Six modular files under lean/
 compiled with -DwarningAsError=true and zero external dependencies (packages = []).
 Running lake env lean lean/AuditAxioms.lean audits all 63 headline declarations and
 confirms strictly standard axioms [propext, Classical.choice, Quot.sound] with zero
 sorryAx, zero Lean.ofReduceBool, and zero Lean.trustCompiler.
 2. AST-Audited Zero-Float Python/SymPy and pytest Suite: src/verify_zero_float.py
 and tests/test_blocked_rg_cauchy.py first execute an AST audit verifying zero
-11
-
-float/complex literals, zero float casts, and zero numerical-library imports (math, numpy,
+float/complex literals, zero float casts, and zero numerical-library imports (math, numpy,
 scipy), then mirror all five pillars using exact fractions.Fraction and sympy.Rational
 arithmetic, emitting deterministic data/verification_summary.json and passing pytest
 -v -W error (6/6 tests).
@@ -1166,9 +1161,6 @@ Table 2 provides the exact 1:1 correspondence between manuscript theorems, Lean 
 declarations, and zero-float SymPy/pytest verification suites.
 Table 2: Exact 1:1 audit map across all 63 audited Lean 4.36.0 headline declarations and the 5
 zero-float Python/SymPy suites.
-
-7
-
 Manuscript
 Ref.
 
@@ -1229,8 +1221,8 @@ bound
 Suite 2
 (test_suite_2)
 
-Thms 4.1–4.4,
-Prop. 4.3
+Thms 4.1–4.5,
+Prop. 4.4
 
 BlockingLipschitzFloor
 (13)
@@ -1266,6 +1258,10 @@ fsqrt_amplitude_halving_penalty
 Suite 4
 (test_suite_4)
 
+12
+
+7
+
 Discussion and Open Mathematical Problems
 
 By stripping away unproved four-dimensional continuum assertions and proving exact finite-lattice
@@ -1273,21 +1269,19 @@ characterizations and obstructions, Version 2 clarifies precisely what is requir
 RG–Cauchy closure in lattice gauge theory:
 1. Coarse-marginal ℓ1 control is unavoidable: By Theorem 2.6, uniform Cauchy control
 over bounded blocked observables is equivalent to ℓ1 -Cauchy control of the coarse marginals
-12
-
-νj,d . One-step matching discrepancies δk = ∥(blkk )∗ µk+1 − µk ∥1 must therefore be summable
+νj,d . One-step matching discrepancies δk = ∥(blkk )∗ µk+1 − µk ∥1 must therefore be summable
 in ℓ1 , not merely small in a rescaled metric.
-2. Blocking cannot bypass coherent bias or volume growth: Theorem 4.1 and Theorem 4.2
+2. Blocking cannot bypass coherent bias or volume growth: Theorem 4.1 and Theorem 4.3
 show that blocking contraction is never an unconditional Lipschitz property of flat-preserving
-maps; Theorem 4.4 proves that 4−k sits on the divergent boundary V q = 1 against the 4D
+maps; Theorem 4.5 proves that 4−k sits on the divergent boundary V q = 1 against the 4D
 ℓ2 -root link count 4k ; and Theorem 5.4 shows that coherent (uncentered) step drifts survive
 block averaging completely undamped. Any future interacting construction must therefore
 establish dynamical centering of fast-mode fluctuations together with strict subcriticality
 V q < 1 (or finite-range localization of observable support).
 3. Quantitative viability of (F-SQRT) remainders: Theorem 5.2 and Theorem 5.5 demonP
 √
-strate that square-root remainders τk cannot be deduced from ℓ2 bounds
 τk < ∞ and
+strate that square-root remainders τk cannot be deduced from ℓ2 bounds
 1/(θ
 −1)
 0
@@ -1317,15 +1311,15 @@ PZCFB4T847870/, 2026.
 [8] Lluis Eriksson. Finite-lattice reflection positivity and almost reflection positivity via discrete
 heat-kernel localization: Record ARR-2026-6GVNY9YDSY8V9B86. AIRR.SCIENCE, https:
 //airr.science/papers/ARR-2026-6GVNY9YDSY8V9B86/, 2026.
-[9] Lluis Eriksson. Influence bounds for polymer remainders and efron–stein closure: Record
+
+13
+
+[9] Lluis Eriksson. Influence bounds for polymer remainders and efron–stein closure: Record
 ARR-2026-6TNWJANDFS91097E. AIRR.SCIENCE, https://airr.science/papers/ARR-2
 026-6TNWJANDFS91097E/, 2026.
 [10] Lluis Eriksson. Multiscale martingale decomposition and Poincaré bounds: Record ARR-20266RKVSY9K529RTVRV. AIRR.SCIENCE, https://airr.science/papers/ARR-2026-6RKVS
 Y9K529RTVRV/, 2026.
-
-13
-
-[11] Lluis Eriksson. Ultraviolet stability and quantitative blocking audits: Record ARR-20266RC0ZG5NW08AZ9WD. AIRR.SCIENCE, https://airr.science/papers/ARR-2026-6RC
+[11] Lluis Eriksson. Ultraviolet stability and quantitative blocking audits: Record ARR-20266RC0ZG5NW08AZ9WD. AIRR.SCIENCE, https://airr.science/papers/ARR-2026-6RC
 0ZG5NW08AZ9WD/, 2026.
 [12] Konrad Osterwalder and Erhard Seiler. Gauge field theories on a lattice. Annals of Physics,
 110(2):440–471, 1978.
