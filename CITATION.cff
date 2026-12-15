@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this manuscript, Lean 4 formalization, or verification suite, please cite it as below."
+title: "Coarse-Marginal Calculus for Blocked Observables in Finite Lattice Renormalization: Exact Pushforward Characterization of RG-Cauchy Summability, Sharp Truncation and Transport Bounds, and Obstructions to Blocking-Induced Decay"
+authors:
+  - family-names: "Eriksson"
+    given-names: "Lluis"
+    affiliation: "Independent Researcher, Östersund, Sweden"
+    email: "editor@airr.science"
+version: "2.0.0"
+date-released: "2026-12-15"
+license: "MIT"
+url: "https://airr.science/papers/ARR-2026-70T922KQ6294MT24/"
+repository-code: "https://github.com/lluiseriksson/blocked-observable-coarse-marginal-rg-cauchy-v2"
+identifiers:
+  - type: other
+    value: "ARR-2026-70T922KQ6294MT24"

@@ -1,0 +1,40 @@
+name = "blocked-observable-coarse-marginal-rg-cauchy"
+version = "2.0.0"
+defaultTargets = [
+  "RangeSumAlgebra",
+  "CoarseMarginalTower",
+  "TransportAndTruncation",
+  "BlockingLipschitzFloor",
+  "SummabilityObstructions",
+  "AuditAxioms"
+]
+
+[[lean_lib]]
+name = "RangeSumAlgebra"
+srcDir = "lean"
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "CoarseMarginalTower"
+srcDir = "lean"
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "TransportAndTruncation"
+srcDir = "lean"
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "BlockingLipschitzFloor"
+srcDir = "lean"
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "SummabilityObstructions"
+srcDir = "lean"
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "AuditAxioms"
+srcDir = "lean"
+moreLeanArgs = ["-DwarningAsError=true"]
